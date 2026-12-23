@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Aniket Rajnish Website/Resume">
+  <meta name="description" content="Aniket Rajnish, SDE II at Amazon Robotics.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <title>Aniket Rajnish</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕷️</text></svg>">
   <link rel="preload" href="https://cdn.jsdelivr.net/gh/sugina-dev/latin-modern-web@1.0.1/font/lmsans-regular-webfont.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="https://cdn.jsdelivr.net/gh/sugina-dev/latin-modern-web@1.0.1/font/lmsans-bold-webfont.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="https://cdn.jsdelivr.net/gh/sugina-dev/latin-modern-web@1.0.1/font/lmsans-oblique-webfont.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" as="image" type="image/avif" imagesrcset="bg-840.avif 840w, bg-1280.avif 1280w, bg-1920.avif 1920w, bg-2880.avif 2880w, bg-3840.avif 3840w" imagesizes="(max-aspect-ratio: 1/1) 100vw, (max-width: 768px) 100vw, 134vh">
   <style>
     @font-face {
         font-family: "Latin Modern Sans";
@@ -60,15 +61,39 @@
       color: var(--fg);
       font-family: var(--font-family);
       margin: 0;
-      padding: 2rem;
-      line-height: 1.35;
-      font-size: 14.5px;
+      line-height: 1.45;
+      font-size: 15px;
       transition: background-color var(--transition), color var(--transition);
     }
 
+    /* The picture stands on the right and fades into the page behind the text */
+    .backdrop {
+      position: fixed;
+      z-index: -1;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%);
+      mask-image: linear-gradient(90deg, transparent, #000 24%);
+      transition: filter var(--transition);
+    }
+
+    [data-theme="dark"] .backdrop {
+      filter: brightness(0.72);
+    }
+
     .container {
-      max-width: 880px;
-      margin: 0 auto;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: clamp(400px, 34vw, 600px);
+      min-height: 100vh;
+      margin-left: 2rem;
+      padding: 2rem 0 1rem;
     }
 
     a {
@@ -99,6 +124,7 @@
     }
 
     .panel-header {
+      margin: 0;
       background-color: var(--header);
       padding: 10px 15px;
       font-weight: bold;
@@ -112,16 +138,13 @@
     }
 
     .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       padding: 15px;
       background-color: var(--header);
       border-bottom: 1px solid var(--line);
       transition: background-color var(--transition), border-color var(--transition);
     }
 
-    .topbar-left {
+    .topbar-name {
       display: flex;
       align-items: center;
       gap: 18px;
@@ -136,129 +159,61 @@
       transition: box-shadow var(--transition);
     }
 
-    .topbar-left h1 {
+    h1 {
       color: var(--accent);
       margin: 0;
-      font-size: 3em;
+      font-size: 2.7em;
+      line-height: 1.1;
       letter-spacing: -0.5px;
       font-weight: normal;
       transition: color var(--transition);
     }
 
-    .topbar-right {
-      text-align: right;
-      font-size: 0.95em;
-    }
-
-    .topbar-right a {
-      color: var(--accent);
-    }
-
-    .topbar-subtitle {
+    .topbar-links {
       padding: 10px 15px;
-      font-size: 1.15em;
       color: var(--muted);
       transition: color var(--transition);
     }
 
-    .two-column {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
+    .topbar-links a {
+      margin-right: 14px;
     }
 
-    .col-left {
-      flex: 0 0 65.5%;
-      width: 65.5%;
+    /* One row per year */
+    .years {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 9px 14px;
+      margin: 0;
     }
 
-    .col-right {
-      flex: 0 0 calc(34.5% - 12px);
-      width: calc(34.5% - 12px);
-    }
-
-    .exp-entry {
-      margin-bottom: 12px;
-    }
-
-    .exp-header {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 3px;
-    }
-
-    .exp-title {
+    .years dt {
+      white-space: nowrap;
+      color: var(--accent);
       font-weight: bold;
-    }
-
-    .exp-role {
-      font-style: italic;
-      margin-left: 10px;
-    }
-
-    .exp-date {
-      font-style: italic;
-      text-align: right;
-    }
-
-    .exp-body {
-      font-size: 0.95em;
-      line-height: 1.35;
-    }
-
-    .exp-body ul {
-      margin: 3px 0 0 0;
-      padding-left: 20px;
-    }
-
-    .exp-body li {
-      margin-bottom: 1.5px;
-    }
-
-    .edu-entry {
-      margin-bottom: 12px;
-    }
-
-    .edu-entry:last-child {
-      margin-bottom: 0;
-    }
-
-    .edu-title {
-      font-weight: bold;
-    }
-
-    .edu-degree {
-      font-style: italic;
-      margin: 2px 0;
-    }
-
-    .edu-details {
-      font-size: 0.85em;
-      color: var(--muted);
       transition: color var(--transition);
     }
 
-    .skills-section {
-      font-size: 0.95em;
+    .years dd {
+      margin: 0;
     }
 
-    .skills-section strong {
-      display: block;
-      margin-bottom: 2px;
-    }
-    
-    .skills-section p {
-      margin: 0 0 10px 0;
-    }
-
-    .achievements-list {
+    .stuff {
       margin: 0;
       padding-left: 20px;
-      font-size: 0.85em;
     }
 
-    .achievements-list li {
-      margin-bottom: 2px;
+    .stuff li + li {
+      margin-top: 8px;
+    }
+
+    .tall {
+      display: none;
+    }
+
+    .soon {
+      color: var(--muted);
+      font-style: italic;
     }
 
     .theme-toggle {
@@ -285,305 +240,131 @@
       box-shadow: 0 2px 10px rgba(0,0,0,0.4);
     }
 
-    
-    .no-transition * {
-      transition: none !important;
-    }
-
-    .wide-br {
-      display: none;
-    }
-
     .theme-toggle:hover {
       transform: scale(1.1);
     }
-    
-    @media (max-width: 768px) {
-      .two-column {
-        flex-direction: column;
+
+    /* Phones and other upright screens: the picture first, the text below it */
+    @media (max-aspect-ratio: 1/1), (max-width: 768px) {
+      .wide {
+        display: none;
       }
-      .col-left, .col-right {
-        flex: 1 1 auto;
+      .tall {
+        display: inline;
+      }
+      .backdrop {
+        position: absolute;
+        left: 0;
         width: 100%;
+        height: auto;
+        -webkit-mask-image: linear-gradient(#000 80%, transparent);
+        mask-image: linear-gradient(#000 80%, transparent);
       }
-      .topbar {
-        flex-direction: column;
-        align-items: flex-start;
+      .container {
+        display: block;
+        width: auto;
+        max-width: 640px;
+        min-height: 0;
+        margin: 0 auto;
+        padding: calc(75vw - 1.5rem) 1rem 5rem;
       }
-      .topbar-right {
-        text-align: left;
-        margin-top: 10px;
+      h1 {
+        font-size: 2.3em;
       }
       .theme-toggle {
         bottom: 20px;
         right: 20px;
       }
     }
-
-    @media (min-width: 1200px) {
-      .wide-br {
-        display: inline;
-      }
-      .container {
-        max-width: 1400px;
-      }
-      .masonry-wrapper {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
-        gap: 16px;
-        align-items: start;
-      }
-      .d-col {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-      }
-      .d-col > .panel {
-        margin-bottom: 0;
-      }
-    }
   </style>
 </head>
 <body>
 
+<picture>
+  <source type="image/avif" srcset="bg-840.avif 840w, bg-1280.avif 1280w, bg-1920.avif 1920w, bg-2880.avif 2880w, bg-3840.avif 3840w" sizes="(max-aspect-ratio: 1/1) 100vw, (max-width: 768px) 100vw, 134vh">
+  <img class="backdrop" src="bg.webp" alt="Drawing of Aniket leaning on a silver coupe beside a motorcycle" width="3840" height="2880" decoding="async">
+</picture>
 <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Theme">🕷️</button>
 
-<div class="container">
-  
+<main class="container">
+
   <div class="panel">
-    <div class="topbar">
-      <div class="topbar-left">
-        <img src="pp.jpeg" alt="pp" class="profile-pic" width="75" height="75" fetchpriority="high" decoding="async">
-        <h1>Aniket Rajnish</h1>
-      </div>
-      <div class="topbar-right">
-        <!--email_off--><a href="mailto:rajnish.ankt@gmail.com">rajnish.ankt@gmail.com</a><!--/email_off--><br>
-        <a href="https://github.com/aniketrajnish">https://github.com/aniketrajnish</a><br>
-        Boston, MA (open for relocation)
-      </div>
+    <div class="topbar topbar-name">
+      <img src="pp.jpeg" alt="" class="profile-pic" width="75" height="75" fetchpriority="high" decoding="async">
+      <h1>Aniket Rajnish</h1>
     </div>
-    <div class="topbar-subtitle">
-      Software Engineer / Technical Artist
+    <div class="topbar-links">
+      <a href="https://github.com/aniketrajnish" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/makra2077/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:rajnish.ankt@gmail.com">rajnish.ankt@gmail.com</a>
     </div>
   </div>
 
-  <div class="masonry-wrapper">
-    <div class="panel about-panel">
-      <div class="panel-header">About Me</div>
-    <div class="panel-body" style="font-size: 0.994em;">
-      I build tools and pipelines for sim-ready and sim-optimized assets used in robotics simulation and synthetic data generation. I am particularly driven by opportunities to eliminate repetitive manual work through robust, scalable systems. Much of my work sits behind NDAs and standard internal processes, though I am always happy to discuss it at a high level. Outside work, I love motorcycling, following F1, cricket and MotoGP. I also build free indie games as a side quest. <a href="https://makra.itch.io/just-another-casual-game" target="_blank" rel="noopener noreferrer">Here's</a> one I'm currently working on, and <a href="https://gitfront.io/r/aniketrajnish/U1mcjsAKhTQt/connect-the-dots/" target="_blank" rel="noopener noreferrer">this</a> is for the geeks.
+  <div class="panel">
+    <h2 class="panel-header">About Me</h2>
+    <div class="panel-body">
+      I'm an SDE II at Amazon Robotics, where I build the tools that get 3D assets ready for robot simulation and synthetic data. I own a toolkit that cleans up, repairs and optimizes meshes and fits their physics colliders, built on hand-spun, state-of-the-art algorithms. I also rebuilt the pipeline our science teams use to generate their own training datasets. Before this I did research at MIT, led a VR project for Lockheed Martin and made mobile games for CrazyLabs. Away from the desk I like anything with an engine: driving, riding, F1, MotoGP. Also cricket, playing games and making <a href="https://makra.itch.io/" target="_blank" rel="noopener noreferrer">hobby game projects</a>.
     </div>
   </div>
 
-  <div class="two-column">
-    <div class="col-left">
-      <div class="panel current-work-panel">
-        <div class="panel-header">Current Work Experience</div>
-        <div class="panel-body">
-          
-          <div class="exp-entry">
-            <div class="exp-header">
-              <div><span class="exp-title">Amazon Robotics</span><span class="exp-role">Tech Art SDE</span></div>
-              <div class="exp-date">Aug 2024–Present</div>
-            </div>
-            <div class="exp-body">
-              <strong>Asset Pipeline:</strong>
-              <ul>
-                <li>Own the mesh processing layer of the CAD-to-USD pipeline used across several teams at AR.</li>
-                <li>Built an automated collider generation system supporting bounding shapes, capsules for humanoid movement, convex hull & decomposition, optimal base meshes for SDF computation, and sphere approximation for robot arms, eliminating runtime overhead for collider computation & ensuring all shapes are standardized and validated beforehand.</li>
-                <li>Developed a novel parametric primitive decomposition pipeline that outperforms existing methods especially on hard-surface assets, saving ~1–2 hours of manual collider authoring per asset across 30k+ assets. Now exploring direct decomposition from BRep for lossless generation of shape parameters.</li>
-                <li>Authored a mesh optimization library with SOTA features like occlusion culling, small feature culling, hole filling, QEM decimation, and general mesh cleanups.</li>
-                <li>The pipeline ensures clean LOD workflows & assets are sim-ready and sim-optimized for a specific engine (e.g., Drake needs &lt;15k poly count).</li>
-                <li>Established partnership with <a href="https://rapidpipeline.com/en/3d-model-optimization/" target="_blank" rel="noopener noreferrer">RapidPipeline</a> & built a pipeline to integrate their tools org-wide, along with a suite of tools that simplify authoring context-dependent manual colliders needed for high-fidelity collisions.</li>
-              </ul>
-              <strong>Synthetic Data Generation:</strong>
-              <ul>
-                <li>Rearchitected the SDG framework into a self-serviceable, containerized, engine-agnostic pipeline by decoupling randomization, simulation, and rendering, enabling science teams to independently generate 1M+ datasets.</li>
-                <li>Built a GPU-accelerated writer library for niche scientific requirements such as damage maps and amodal segmentation, etc. using NVIDIA Warp.</li>
-                <li>Worked on optimizations that cut rendering compute costs by 4x and saving ~6 years in compute time.</li>
-                <li>Identified several bugs across Houdini & Isaac Sim, resolved some independently & worked with SideFX & NVIDIA to resolve the rest.</li>
-                <li>Developed a pipeline for PCG of 3D humanoids with varied topology, poses, clothes, props & features.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel previous-work-panel">
-        <div class="panel-header">Previous Work Experience</div>
-        <div class="panel-body">
-
-          <div class="exp-entry">
-            <div class="exp-header">
-              <div><span class="exp-title">CSAIL Lab, MIT</span><span class="exp-role">Research Fellow</span></div>
-              <div class="exp-date">Jul 2024–Aug 2024</div>
-            </div>
-            <div class="exp-body">
-              Selected for <a href="https://sgi.mit.edu/" target="_blank" rel="noopener noreferrer">SGI</a> 2024 cohort, where I worked on efficient robot designs for Lightspeed Studios. Also developed a novel <a href="https://summergeometry.org/sgi2024/redundant-sdfs/" target="_blank" rel="noopener noreferrer">VDF-based approach</a> for extracting explicit meshes from implicit SDFs, addressing limitations of existing approaches.
-            </div>
-          </div>
-
-          <div class="exp-entry">
-            <div class="exp-header">
-              <div><span class="exp-title">Lockheed Martin</span><span class="exp-role">Technical Artist & <br class="wide-br">Project Lead</span></div>
-              <div class="exp-date">Jan 2024–Apr 2024</div>
-            </div>
-            <div class="exp-body">
-              Contracted with a team of 8 people and led them to develop a VR experience that demonstrates Lockheed's JADO system and has a modular 3D asset gallery with a conversational AI companion.
-            </div>
-          </div>
-
-          <div class="exp-entry">
-            <div class="exp-header">
-              <div><span class="exp-title">CrazyLabs</span><span class="exp-role">Game Developer</span></div>
-              <div class="exp-date">Aug 2021–Aug 2022</div>
-            </div>
-            <div class="exp-body">
-              Contracted as a third-party game studio and led a team of four to deliver 6 prototypes, 30 concept pitches, and an unannounced title, reaching a CPI (cost-per-install) as low as $0.28.
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <div class="col-right">
-      <div class="panel edu-panel">
-        <div class="panel-header">Education</div>
-        <div class="panel-body">
-          <div class="edu-entry">
-            <div class="edu-title">FIEA, University of Central Florida</div>
-            <div class="edu-degree">MS, Technical Art Track</div>
-            <div class="edu-details">2023–2024</div>
-            <div class="edu-details">GPA: 4.0/4.0</div>
-          </div>
-          <div class="edu-entry">
-            <div class="edu-title">IIT Gandhinagar</div>
-            <div class="edu-degree">B.Tech, Mechanical Engineering, Design & CSE Minor</div>
-            <div class="edu-details">2019–2023</div>
-            <div class="edu-details">GPA: 8.41/10</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel skills-panel">
-        <div class="panel-header">Skills</div>
-        <div class="panel-body skills-section">
-          <strong>Languages:</strong>
-          <p>Python, C#, Rust, VEX, HLSL/GLSL</p>
-          
-          <strong>Engines & Tools:</strong>
-          <p>Isaac Sim/Lab, Unity, Unreal Engine, Blender, Houdini, Git, Warp, OmniGraph, USD, AWS, trimesh, PyQt, PyMEL, PyTorch, NumPy, SciPy</p>
-        </div>
-      </div>
-
-      <div class="panel achievements-panel">
-        <div class="panel-header">Achievements</div>
-        <div class="panel-body">
-          <ul class="achievements-list">
-            <li>Unity collider optimizer: covered by <a href="https://80.lv/articles/a-new-tool-for-optimizing-mesh-polygon-colliders-in-unity" target="_blank" rel="noopener noreferrer">80.lv</a>, 500+ stars on <a href="https://github.com/aniketrajnish/Unity-Collider-Optimizer" target="_blank" rel="noopener noreferrer">GitHub</a>, 10k+ users.</li>
-            <li>Recipient of the Gold Medal for Outstanding Innovation at IIT Gandhinagar.</li>
-            <li>Recipient of Director Fellowship Award at FIEA.</li>
-            <li>1 of 100 students selected from all over India for Chennai Mathematical Institute in 2019.</li>
-            <li>Ranked #2 Nationally, Indian Commerce Olympiad (Maths, Aptitude).</li>
-            <li>Top 0.4 percentile in JEE Mains & 0.3 percentile in JEE Advanced.</li>
-            <li>Ranked #22/10k, Brackeys Game Jam.</li>
-            <li>Ranked #1/300, Jamboost Game Jam.</li>
-            <li>Silver Medal at Inter IIT Tech Meet for Gamedev.</li>
-          </ul>
-        </div>
-      </div>
+  <div class="panel">
+    <h2 class="panel-header">Lately</h2>
+    <div class="panel-body">
+      <ul class="stuff">
+        <li><strong>Work</strong>: owning the mesh processing layer at Amazon Robotics.</li>
+        <li><strong>Research</strong>: writing two papers on geometry processing algorithms that generate colliders for physics simulation.</li>
+        <li><strong>Compare Cars</strong> <span class="soon">(coming soon)</span>: every car argument, settled in 3D. Size them up, hear them rev, race them.</li>
+      </ul>
     </div>
   </div>
+
+  <div class="panel">
+    <h2 class="panel-header">Along the years</h2>
+    <div class="panel-body">
+      <dl class="years">
+        <dt>2026</dt>
+        <dd>Own the mesh processing layer at Amazon Robotics: the step in the CAD-to-simulation pipeline that several teams rely on to get simulation-ready assets, and that saves hours of manual collider work per asset. On the side, started Compare Cars and made <a href="https://makra.itch.io/just-another-casual-game" target="_blank" rel="noopener noreferrer">just another casual game</a>.</dd>
+        <dt>2025</dt>
+        <dd>Turned the synthetic data framework at Amazon Robotics into a self-service platform, so science teams generate their own training data, and cut its rendering costs several times over with GPU-accelerated processing in NVIDIA Warp.</dd>
+        <dt>2024</dt>
+        <dd>Led a team of eight on a VR experience for Lockheed Martin, shipped <a href="https://store.steampowered.com/app/3050180/CHROMA/" target="_blank" rel="noopener noreferrer">CHROMA</a> on Steam, and <a href="https://summergeometry.org/sgi2024/redundant-sdfs/" target="_blank" rel="noopener noreferrer">turned SDFs into meshes</a> as a research fellow at MIT. Then joined Amazon Robotics, where I prototyped procedural 3D humans, sped up robot simulations and laid the initial foundations for our collider library.</dd>
+        <dt>2023</dt>
+        <dd>Graduated from IIT Gandhinagar with the gold medal for outstanding innovation, and started a master's in technical art at FIEA in Florida with the Director's Fellowship. Released <a href="https://github.com/aniketrajnish/Unity-Collider-Optimizer" target="_blank" rel="noopener noreferrer">Unity Collider Optimizer</a>.</dd>
+        <dt>2022</dt>
+        <dd>Finished six game prototypes for CrazyLabs. Discovered my interest in computer graphics and technical art, and wrote a <a href="https://github.com/aniketrajnish/Raymarching-Engine-Unity" target="_blank" rel="noopener noreferrer">raymarching engine</a> for Unity.</dd>
+        <dt>2021</dt>
+        <dd>Started a team of four, contracting with CrazyLabs to make <a href="https://www.youtube.com/playlist?list=PLwpe82ijKqE_TcZNdjGKF9uAFNygCHD7w" target="_blank" rel="noopener noreferrer">mobile games</a>. <a href="https://makra.itch.io/two-opposites" target="_blank" rel="noopener noreferrer">Two Opposites</a> came 22nd for innovation in the Brackeys Game Jam.</dd>
+        <dt>2020</dt>
+        <dd>Learned Unity, and made a <a href="https://makra.itch.io/are-ya-winning-son" target="_blank" rel="noopener noreferrer">first jam game</a> in 48 hours.</dd>
+        <dt>2019</dt>
+        <dd>Started undergrad at <a href="https://www.youtube.com/watch?v=Itja8oqDzx4" target="_blank" rel="noopener noreferrer">NIT Rourkela</a>, gave the JEE another go, and left the next year to join IIT Gandhinagar.</dd>
+        <dt>2015</dt>
+        <dd>Qualified the Regional Mathematical Olympiad. Got lucky: 3 of the 6 problems were geometry related.</dd>
+        <dt>2013</dt>
+        <dd>All India Rank 2 in the National Commerce Olympiad for maths and aptitude, where I first discovered my interest in geometry.</dd>
+      </dl>
+    </div>
   </div>
 
-</div>
-
+</main>
 
 <script>
   (function() {
     const toggleBtn = document.getElementById('theme-toggle');
     const storageKey = 'theme';
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-    
+
     function setTheme(theme, save = false) {
       document.documentElement.setAttribute('data-theme', theme);
       toggleBtn.textContent = theme === 'dark' ? '🕸️' : '🕷️';
       if (save) localStorage.setItem(storageKey, theme);
     }
 
-    // Initial load: Add no-transition to body to prevent reflow flicker
-    const savedTheme = localStorage.getItem(storageKey);
-    const initialTheme = savedTheme || (prefersDark.matches ? 'dark' : 'light');
-    
-    // Applying theme immediately
-    setTheme(initialTheme);
+    setTheme(localStorage.getItem(storageKey) || (prefersDark.matches ? 'dark' : 'light'));
 
     toggleBtn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme');
-      setTheme(current === 'dark' ? 'light' : 'dark', true);
+      setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
     });
-  })();
-</script>
-
-<script>
-  (function() {
-    const masonryWrapper = document.querySelector('.masonry-wrapper');
-    const twoColumn = document.querySelector('.two-column');
-    const colLeft = document.querySelector('.col-left');
-    const colRight = document.querySelector('.col-right');
-    
-    const aboutPanel = document.querySelector('.about-panel');
-    const achievPanel = document.querySelector('.achievements-panel');
-    const prevWorkPanel = document.querySelector('.previous-work-panel');
-    const currentWorkPanel = document.querySelector('.current-work-panel');
-    const eduPanel = document.querySelector('.edu-panel');
-    const skillsPanel = document.querySelector('.skills-panel');
-
-    const dCol1 = document.createElement('div');
-    dCol1.className = 'd-col d-col-1';
-    const dCol2 = document.createElement('div');
-    dCol2.className = 'd-col d-col-2';
-    const dCol3 = document.createElement('div');
-    dCol3.className = 'd-col d-col-3';
-
-    let isDesktop = false;
-
-    function applyLayout() {
-      const shouldBeDesktop = window.innerWidth >= 1200;
-      if (shouldBeDesktop && !isDesktop) {
-        dCol1.appendChild(aboutPanel);
-        dCol1.appendChild(eduPanel);
-        dCol1.appendChild(skillsPanel);
-        dCol2.appendChild(currentWorkPanel);
-        dCol3.appendChild(prevWorkPanel);
-        dCol3.appendChild(achievPanel);
-        
-        masonryWrapper.innerHTML = '';
-        masonryWrapper.appendChild(dCol1);
-        masonryWrapper.appendChild(dCol2);
-        masonryWrapper.appendChild(dCol3);
-        isDesktop = true;
-      } else if (!shouldBeDesktop && isDesktop) {
-        masonryWrapper.innerHTML = '';
-        masonryWrapper.appendChild(aboutPanel);
-        
-        colLeft.appendChild(currentWorkPanel);
-        colLeft.appendChild(prevWorkPanel);
-        
-        colRight.appendChild(eduPanel);
-        colRight.appendChild(skillsPanel);
-        colRight.appendChild(achievPanel);
-        
-        twoColumn.appendChild(colLeft);
-        twoColumn.appendChild(colRight);
-        masonryWrapper.appendChild(twoColumn);
-        isDesktop = false;
-      }
-    }
-
-    applyLayout();
-    window.addEventListener('resize', applyLayout);
   })();
 </script>
 
